@@ -1,434 +1,299 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-  <meta name="description" content="Istiaque Hashem." />
-  <title>Istiaque Hashem</title>
-  <!-- font icons -->
-  <!-- Bootstrap +  main styles -->
-  <link rel="stylesheet" type="text/css" href="./assets/css/bootstrap.css" />
+  <meta name="description" content="Istiaque Hashem — Frontend / Software Developer specializing in Angular." />
+  <title>Istiaque Hashem — Software Developer</title>
+  <link rel="icon" href="./assets/favicon.ico" />
   <link rel="stylesheet" href="./assets/css/style.css" />
-  <link rel="stylesheet" href="./assets/css/sidebar.css" />
-  <link rel="stylesheet" href="./assets/css/socialMedia.css" />
-  <link rel="stylesheet" href="./assets/css/skill.css" />
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet"
-    integrity="sha384-1BmE4kWBq78iYhFldvKuhfTAU6auU8tT94WrHftjDbrCEXSU1oBoqyl2QvZ6jIW3" crossorigin="anonymous" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css" />
 </head>
+<body id="top">
 
-<body data-spy="scroll" data-target=".navbar" data-offset="40" id="home">
-  <div class="topbar-nav fixed-top">
-    <div class="brand">
-      <img src="./assets/favicon.ico" alt="" width="30" height="30" />
-    </div>
-    <div class="btn-fab toggle-menu mr-3">
-      <span><i class="bi bi-list"></i></span>
-    </div>
-  </div>
+  <!-- ============ TAB BAR NAV ============ -->
+  <header class="tabbar">
+    <div class="tabbar-inner">
+      <a href="#top" class="brand">
+        <span class="dot-cluster"><span></span><span></span><span></span></span>
+        IH
+      </a>
 
-  <div>
-    <div class="minibar">
-      <div class="content">
-        <ul class="main-menu">
-          <li class="menu-item active">
-            <a href="#home" class="menu-link">
-              <i class="icon bi bi-house"></i>
-              <span class="caption">Home</span>
-            </a>
-          </li>
-          <li class="menu-item">
-            <a href="#about" class="menu-link">
-              <i class="icon bi bi-person"></i>
-              <span class="caption">About</span>
-            </a>
-          </li>
-          <li class="menu-item">
-            <a href="#skill" class="menu-link">
-              <i class="icon bi bi-book"></i>
-              <span class="caption">Resume</span>
-            </a>
-          </li>
-          <!-- <li class="menu-item">
-              <a href="#media" class="menu-link">
-                <i class="icon bi-briefcase-fill"></i>
-                <span class="caption">Media</span>
-              </a>
-            </li> -->
-          <li class="menu-item">
-            <a href="#contact" class="menu-link">
-              <i class="icon bi bi-geo-alt-fill"></i>
-              <span class="caption">Contact</span>
-            </a>
-          </li>
-        </ul>
+      <nav class="tabs" id="tabs">
+        <a href="#home" class="tab-link active">home<span class="ext">.tsx</span><span class="dot"></span></a>
+        <a href="#about" class="tab-link">about<span class="ext">.md</span><span class="dot"></span></a>
+        <a href="#skills" class="tab-link">skills<span class="ext">.json</span><span class="dot"></span></a>
+        <a href="#resume" class="tab-link">resume<span class="ext">.log</span><span class="dot"></span></a>
+        <a href="#contact" class="tab-link">contact<span class="ext">.sh</span><span class="dot"></span></a>
+      </nav>
+
+      <div class="tabbar-cta">
+        <a href="mailto:Istiaqeanim@gmail.com" class="btn"><span class="long">Say hello</span></a>
+        <a href="#contact" class="btn btn-solid"><span class="long">Hire me</span><span>→</span></a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-controls="tabs">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
       </div>
     </div>
+  </header>
 
-    <!-- page header -->
-    <header id="home" class="header">
-      <div class="overlay"></div>
-      <div class="header-content container">
-        <h1 class="header-title">
-          <span class="up">HI!</span>
-          <span class="down">I am Istiaque Hashem</span>
-        </h1>
-        <p class="header-subtitle">Software developer</p>
+  <!-- ============ HERO ============ -->
+  <section id="home" class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="role-line">available for frontend / Angular work</span>
+        <h1>Istiaque Hashem builds <span class="accent">interfaces that hold up</span> in production.</h1>
+        <p class="lede">
+          Software developer focused on Angular, TypeScript and clean architecture —
+          turning complex product requirements into fast, maintainable web applications.
+        </p>
+        <div class="hero-actions">
+          <a href="#resume" class="btn btn-solid">View resume <span>→</span></a>
+          <a href="#contact" class="btn">Get in touch</a>
+        </div>
+        <div class="hero-meta">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.5-7-11a7 7 0 0 1 14 0c0 6.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>Dhaka, Bangladesh</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>4+ years experience</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m18 16 4-4-4-4M6 8l-4 4 4 4M14.5 4l-5 16"/></svg>Angular · TypeScript · RxJS</span>
+        </div>
       </div>
-    </header>
-    <!-- end of page header -->
 
-    <!-- about -->
-    <section class="section pt-0" id="about">
-      <!-- container -->
-      <div class="container text-center">
-        <!-- about wrapper -->
-        <div class="about">
-          <div class="about-img-holder">
-            <img src="assets/images/pic2.jpeg" class="about-img" />
+      <div class="terminal">
+        <div class="terminal-bar">
+          <span class="tl-dot"></span><span class="tl-dot"></span><span class="tl-dot"></span>
+          <span class="tl-title">intro.sh</span>
+        </div>
+        <div class="terminal-body">
+          <div class="terminal-comment"># quick intro</div>
+          <div class="terminal-line"><span class="prompt">$</span>whoami</div>
+          <div class="terminal-line" data-type="Istiaque Hashem — Software Developer"></div>
+          <br />
+          <div class="terminal-line"><span class="prompt">$</span>cat stack.txt</div>
+          <div class="terminal-line">Angular · TypeScript · RxJS · NgRx</div>
+          <div class="terminal-line">Node.js · Express · MongoDB · SQL</div>
+          <br />
+          <div class="terminal-line"><span class="prompt">$</span>status</div>
+          <div class="terminal-line"><span class="str">"open to new opportunities"</span><span class="caret"></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section id="about" class="about">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">about</span>
+        <h2>Who I am</h2>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-photo reveal">
+          <img src="./assets/images/pic2.jpeg" alt="Portrait of Istiaque Hashem" />
+        </div>
+
+        <div class="readme reveal">
+          <div class="readme-head">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z" opacity="0"/><path d="M6 3h9l5 5v13H6z"/><path d="M14 3v6h6"/></svg>
+            about.md
           </div>
-          <div class="about-caption">
-            <p class="section-subtitle">Who Am I ?</p>
-            <h2 class="section-title mb-3">About Me</h2>
+          <div class="readme-body">
+            <h3>Passionate about building things that work</h3>
             <p>
-              I'm a passionate software developer about crafting elegant and efficient solutions to complex problems.
-              I view every project as an opportunity to expand my knowledge, master new technologies,
-              and deliver innovative solutions.My work spans a wide range of domains,I believe in the power
-              of clean code, robust architecture, and user-centric design to create software that not
-              only functions flawlessly but also provides exceptional user experiences.
-              I'm always excited to take on new challenges, collaborate with like-minded individuals,
-              and contribute to the ever-evolving world of technology.
-              Thank you for visiting, and I look forward to sharing my passion for software engineering with you.
-
+              I'm a software developer who enjoys turning complex problems into elegant,
+              efficient solutions. Every project is a chance to go deeper into a technology,
+              sharpen my instincts, and ship something people actually enjoy using.
             </p>
-            <!-- <button class="btn-rounded btn btn-outline-primary mt-4">
-                Download CV
-              </button> -->
-          </div>
-        </div>
-        <!-- end of about wrapper -->
-      </div>
-      <!-- end of container -->
-    </section>
-    <!-- end of about section -->
-
-    <!-- Skills -->
-    <div class="container mt-5" id="skill">
-      <h1 class="text-center fg-dark wow fadeInUp">My Expertise</h1>
-      <div class="separetor"></div>
-      <div class="row py-3">
-        <div class="col-md-4">
-          <h4 class="wow fadeInUp">Coding skills</h4>
-          <div class="progress-wrapper wow fadeInUp">
-            <div>
-              <span class="caption">HTML</span>
-              <span class="caption">CSS</span>
-              <span class="caption">JavaScript</span>
-              <span class="caption">TypeScript</span>
-              <span class="caption">SQL</span>
-              <span class="caption">NodeJs</span>
-              <span class="caption">C#</span>
-            </div>
-            <div class="progress">
-              <div class="progress-bar" role="progressbar" style="width: 65%">
-                65%
-              </div>
-            </div>
-          </div>
-          <div class="progress-wrapper wow fadeInUp">
-            <div>
-              <span class="caption">Angular2</span>
-              <span class="caption">Rxjs</span>
-              <span class="caption">Ngrx</span>
-              <span class="caption">Angular Metarial</span>
-              <span class="caption">Express</span>
-              <span class="caption">MongoDB</span>
-              <span class="caption">JAVA</span>
-              <span class="caption">Spring Boot</span>
-            </div>
-            <div class="progress">
-              <div class="progress-bar" role="progressbar" style="width: 70%" aria-valuenow="75" aria-valuemin="0"
-                aria-valuemax="100">
-                70%
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="col-md-4">
-          <h4 class="wow fadeInUp">Design Skills</h4>
-          <div class="progress-wrapper wow fadeInUp">
-            <div> <span class="caption">OOP</span> </div>
-            <div class="progress">
-              <div class="progress-bar" role="progressbar" style="width: 70%" aria-valuenow="75" aria-valuemin="0"
-                aria-valuemax="100">
-                50%
-              </div>
-            </div>
-          </div>
-          <div class="progress-wrapper wow fadeInUp">
-            <div>
-              <span class="caption">Design Principle</span>
-              <span class="caption">Design Pattern</span>
-            </div>
-            <div class="progress">
-              <div class="progress-bar" role="progressbar" style="width: 45%">
-                20%
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="col-md-4">
-          <h4 class="wow fadeInUp">Tool</h4>
-          <div class="progress-wrapper wow fadeInUp">
-            <div>
-              <span class="caption">git</span>
-              <span class="caption">github</span>
-              <span class="caption">gitlab</span>
-            </div>
-            <div class="progress">
-              <div class="progress-bar" role="progressbar" style="width: 60%">
-                60%
-              </div>
-            </div>
-          </div>
-          <div class="progress-wrapper wow fadeInUp">
-            <div><span class="caption">Docker</span></div>
-            <div class="progress">
-              <div class="progress-bar" role="progressbar" style="width: 50%">
-                50%
-              </div>
+            <p>
+              My work spans e-commerce platforms, admin tooling and ERP systems, but the
+              throughline is always the same: clean code, sound architecture and a
+              genuine focus on the person on the other side of the screen.
+            </p>
+            <p>
+              Always glad to take on a new challenge, work with sharp people, and keep
+              learning. Thanks for stopping by.
+            </p>
+            <div class="readme-tags">
+              <span>#angular</span><span>#typescript</span><span>#clean-architecture</span><span>#ux-minded</span>
             </div>
           </div>
         </div>
       </div>
     </div>
-    <!-- End skills -->
+  </section>
 
-    <!-- Resume -->
-    <div class="container pt-5" id="skill">
-      <div class="row">
-        <div class="col-md-6 wow fadeInRight">
-          <h2 class="fg-dark">Education</h2>
-          <ul class="timeline mt-4 pr-md-5">
-            <li>
-              <div class="title">2002-2014</div>
-              <div class="details">
-                <h5>Secondary School Certificate, science</h5>
-                <small class="fg-theme">Bangladesh Bank Adarsha High School</small>
-                <p>
-                  GPA: 5/5
-                </p>
-              </div>
-            </li>
-            <li>
-              <div class="title">2014-2016</div>
-              <div class="details">
-                <h5>Higher Secondary Certificate, Science</h5>
-                <small class="fg-theme">Birshrestha Munshi Abdur Rouf Public College</small>
-                <p>
-                  GPA: 4.83/5
-                </p>
-              </div>
-            </li>
-            <li>
-              <div class="title">2017-2022</div>
-              <div class="details">
-                <h5>Bachelor's degree, Computer Science</h5>
-                <small class="fg-theme">Ahsanullah University of Science and Technology</small>
-                <p>
-                  CGPA: 3.25/4
-                </p>
-              </div>
-            </li>
-          </ul>
+  <!-- ============ SKILLS ============ -->
+  <section id="skills" class="skills">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">expertise</span>
+        <h2>skills.json</h2>
+        <p>What I reach for day to day, grouped the way I'd organize a project.</p>
+      </div>
+
+      <div class="skills-card reveal">
+        <div class="terminal-bar">
+          <span class="tl-dot"></span><span class="tl-dot"></span><span class="tl-dot"></span>
+          <span class="tl-title">skills.json</span>
         </div>
-        <div class="col-md-6 wow fadeInRight" data-wow-delay="200ms">
-          <h2 class="fg-dark">Experience</h2>
-          <ul class="timeline mt-4 pr-md-5">
-            <li>
-              <div class="title">07/2024 - Present</div>
-              <div class="details">
-                <h5>Frontend Engineer</h5>
-                <small class="fg-theme">Nasir Syntax Solution Limited</small>
-                ● Collaborated with a team of developers to design and implement
-                scalable and efficient e-commerce platform using Angular 18+.<br />
-                ● Improved frontend API efficiency by reducing unnecessary network
-                requests and designed a JWT-based authentication system with refresh tokens<br />
-                ● Integrated RESTful APIs to enhance communication between different
-                components of the system, improving overall system performance .<br />
-                ● Developed and maintained web applications using technologies such as
-                HTML, CSS, Bootstrap 5, JavaScript, TypeScript, Rxjs, Ngx and
-                Angular 18+
-                </p>
-              </div>
-            </li>
-            <li>
-              <div class="title">03/2022 - 06/2024</div>
-              <div class="details">
-                <h5>Software Developer</h5>
-                <small class="fg-theme">Anwar Enterprise Systems Limited</small>
-                ● Collaborated with a team of developers to design and implement
-                scalable and efficient ERP software solutions.<br />
-                ● Collaborated with the team to contribute to the development of a
-                cutting-edge no-code application. involved in project conception, design,
-                and implementation phases.<br />
-                ● Integrated RESTful APIs to enhance communication between different
-                components of the system, improving overall system performance .<br />
-                ● Developed and maintained web applications using technologies such as
-                HTML, CSS, Bootstrap 5, JavaScript, TypeScript, Rxjs, Ngx and
-                Angular 16
-                </p>
-              </div>
-            </li>
-          </ul>
+        <div class="skills-body">
+
+          <div class="skill-group">
+            <div class="line1"><span class="key">"languages"</span>: [</div>
+            <div class="chip-row">
+              <span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span>
+              <span class="chip">TypeScript</span><span class="chip">SQL</span><span class="chip">C#</span><span class="chip">Java</span>
+            </div>
+            <div class="line-close">],</div>
+          </div>
+
+          <div class="skill-group">
+            <div class="line1"><span class="key">"frameworks_and_libraries"</span>: [</div>
+            <div class="chip-row">
+              <span class="chip">Angular</span><span class="chip">RxJS</span><span class="chip">NgRx</span>
+              <span class="chip">Angular Material</span><span class="chip">Node.js</span><span class="chip">Express</span>
+              <span class="chip">Spring Boot</span>
+            </div>
+            <div class="line-close">],</div>
+          </div>
+
+          <div class="skill-group">
+            <div class="line1"><span class="key">"data_and_design"</span>: [</div>
+            <div class="chip-row">
+              <span class="chip">MongoDB</span><span class="chip">OOP</span><span class="chip">Design Principles</span><span class="chip">Design Patterns</span>
+            </div>
+            <div class="line-close">],</div>
+          </div>
+
+          <div class="skill-group">
+            <div class="line1"><span class="key">"tooling"</span>: [</div>
+            <div class="chip-row">
+              <span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">GitLab</span><span class="chip">Docker</span>
+            </div>
+            <div class="line-close">]</div>
+          </div>
+
         </div>
       </div>
     </div>
-    <!-- End resume -->
+  </section>
 
-    <!-- social media -->
-    <!-- <section id="media" class="steps">
-        <div class="container">
-          <div class="row">
-            <div
-              class="head_title text-center wow fadeIn"
-              data-wow-duration="1.5s">
-              <h2>MEDIA</h2>
-              <div class="separetor"></div>
-              <p>
-                
-              </p>
+  <!-- ============ RESUME / TIMELINE ============ -->
+  <section id="resume" class="story">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">resume</span>
+        <h2>Education &amp; experience</h2>
+        <p>The short version, told the way I track everything else — as a log.</p>
+      </div>
+
+      <div class="story-grid">
+        <div class="story-col reveal">
+          <h3>git log --education</h3>
+          <div class="gitlog">
+            <div class="gitlog-item">
+              <span class="commit-hash">2017 – 2022</span>
+              <h4>Bachelor's Degree, Computer Science</h4>
+              <span class="org">Ahsanullah University of Science and Technology</span>
+              <p class="note">CGPA 3.25 / 4.00</p>
             </div>
-            <div class="col-md-4">
-              <div class="single_steps wow fadeIn" data-wow-duration="1s">
-                <a href="https://github.com/anim059"><img src="./assets/images/github-icon.png" style="width: 100%;" /></a>
-                <h4>GitHub</h4>
-                <p>
-                </p>
-              </div>
+            <div class="gitlog-item">
+              <span class="commit-hash">2014 – 2016</span>
+              <h4>Higher Secondary Certificate, Science</h4>
+              <span class="org">Birshrestha Munshi Abdur Rouf Public College</span>
+              <p class="note">GPA 4.83 / 5.00</p>
             </div>
-            <div class="col-md-4">
-              <div class="single_steps wow fadeIn" data-wow-duration="1.8s">
-                <a href="https://www.linkedin.com/in/istiaque-hashem/"><img src="./assets/images/linkedin-round-color-icon.png" style="width: 100%;" /></a>
-                <h4>LinkedIn</h4>
-                <p>
-                </p>
-              </div>
-            </div>
-            <div class="col-md-4">
-              <div class="single_steps wow fadeIn" data-wow-duration="2.8s">
-                <a href="https://www.instagram.com/anim_hashem/"><img src="./assets/images/instagram-round-color-icon.png" style="width: 100%;" /></a>
-                <h4>Instagram</h4>
-                <p>
-                 
-                </p>
-              </div>
+            <div class="gitlog-item">
+              <span class="commit-hash">2002 – 2014</span>
+              <h4>Secondary School Certificate, Science</h4>
+              <span class="org">Bangladesh Bank Adarsha High School</span>
+              <p class="note">GPA 5.00 / 5.00</p>
             </div>
           </div>
         </div>
-      </section> -->
 
-    <!-- Reservation Section -->
-    <section id="contact" style="padding:30px;">
-      <div class="container">
-        <div class="row align-items-center">
-          <div class="col-lg-12 mb-5 mb-lg-0" data-aos="fade-right">
-            <div class="bg-white p-5 shadow">
-              <div class="heading-section text-center">
-                <h2 class="mb-4">Contact With Me</h2>
-              </div>
-              <form method="post" name="contact-us" action="">
-                <div class="row">
-                  <!-- <div class="col-md-12 form-group">
-                      <input
-                        type="text"
-                        class="form-control"
-                        id="name"
-                        name="name"
-                        placeholder="Name"
-                      />
-                    </div> -->
-                  <div class="col-md-12 form-group">
-                    <label class="fw-bold">Email</label>
-                    <input type="text" class="form-control" id="email" name="email" value="Istiaqeanim@gmail.com"
-                      readonly />
-                  </div>
-                  <div class="col-md-12 form-group">
-                    <label class="fw-bold">Phone Number</label>
-                    <input type="number" class="form-control" id="phoneNumber" name="phoneNumber" value="01775661330"
-                      readonly />
-                  </div>
-                  <!-- <div class="col-md-12 form-group">
-                      <input
-                        type="text"
-                        class="form-control"
-                        id="websiteUrl"
-                        name="websiteUrl"
-                        placeholder="Website"
-                      />
-                    </div> -->
-                  <!-- <div class="col-md-12 form-group">
-                      <textarea
-                        class="form-control"
-                        id="message"
-                        name="message"
-                        rows="6"
-                        placeholder="Your Message ..."
-                      ></textarea>
-                    </div> -->
-                  <!-- <div class="col-md-12 text-center">
-                      <button
-                        class="btn btn-primary btn-shadow btn-lg"
-                        type="submit"
-                        name="submit"
-                      >
-                        Send Message
-                      </button>
-                    </div> -->
-                </div>
-              </form>
+        <div class="story-col reveal">
+          <h3>git log --experience</h3>
+          <div class="gitlog">
+            <div class="gitlog-item">
+              <span class="commit-hash">07/2024 – present</span>
+              <h4>Frontend Engineer</h4>
+              <span class="org">Nasir Syntax Solution Limited</span>
+              <ul>
+                <li>Designed and built a scalable e-commerce platform with a team of developers using Angular 18+.</li>
+                <li>Cut unnecessary network requests and shipped a JWT-based auth system with refresh tokens.</li>
+                <li>Integrated RESTful APIs across the system, improving overall performance.</li>
+                <li>Worked across HTML, CSS, Bootstrap 5, TypeScript, RxJS, NgRx and Angular 18+.</li>
+              </ul>
+            </div>
+            <div class="gitlog-item">
+              <span class="commit-hash">03/2022 – 06/2024</span>
+              <h4>Software Developer</h4>
+              <span class="org">Anwar Enterprise Systems Limited</span>
+              <ul>
+                <li>Designed and implemented scalable ERP software solutions with the team.</li>
+                <li>Contributed to a no-code application from concept through implementation.</li>
+                <li>Integrated RESTful APIs to improve communication between system components.</li>
+                <li>Built and maintained web apps with HTML, CSS, Bootstrap 5, TypeScript, RxJS, NgRx and Angular 16.</li>
+              </ul>
             </div>
           </div>
         </div>
       </div>
-    </section>
-  </div>
-  <!-- End page about -->
+    </div>
+  </section>
 
-  <!-- footer -->
-  <div class="">
-    <!-- class="footer" -->
-    <footer style="background-color: #f6f6f6; padding:10px;">
-      <div class="d-flex justify-content-center">
-        <div class="single_steps wow fadeIn" data-wow-duration="1s">
-          <a href="https://github.com/anim059"><img src="./assets/images/github-icon.png" style="width: 100%;" /></a>
+  <!-- ============ CONTACT ============ -->
+  <section id="contact" class="contact">
+    <div class="container">
+      <div class="contact-card reveal">
+        <div class="contact-copy">
+          <span class="eyebrow">contact</span>
+          <h2>Let's build something.</h2>
+          <p>Open to frontend and full-stack roles, freelance work, or just a good conversation about Angular.</p>
         </div>
-        <div class="single_steps wow fadeIn" data-wow-duration="1.8s">
-          <a href="https://www.linkedin.com/in/istiaque-hashem/"><img
-              src="./assets/images/linkedin-round-color-icon.png" style="width: 100%;" /></a>
-        </div>
-        <div class="single_steps wow fadeIn" data-wow-duration="2.8s">
-          <a href="https://www.instagram.com/anim_hashem/"><img src="./assets/images/instagram-round-color-icon.png"
-              style="width: 100%;" /></a>
+        <div class="contact-fields">
+          <div class="field">
+            <label>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+              email
+            </label>
+            <a href="mailto:Istiaqeanim@gmail.com">Istiaqeanim@gmail.com</a>
+          </div>
+          <div class="field">
+            <label>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.68 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.32 1.85.55 2.81.68A2 2 0 0 1 22 16.92Z"/></svg>
+              phone
+            </label>
+            <a href="tel:+8801775661330">+880 1775-661330</a>
+          </div>
+          <div class="social-row">
+            <a href="https://github.com/anim059" target="_blank" rel="noopener" aria-label="GitHub">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.73.5.5 5.74.5 12.02c0 5.03 3.26 9.29 7.79 10.8.57.1.78-.25.78-.55 0-.27-.01-1.16-.02-2.11-3.17.69-3.84-1.36-3.84-1.36-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.68 1.25 3.33.96.1-.74.4-1.25.72-1.54-2.53-.29-5.19-1.27-5.19-5.63 0-1.24.44-2.26 1.17-3.06-.12-.29-.51-1.45.11-3.02 0 0 .96-.31 3.15 1.17a10.9 10.9 0 0 1 5.74 0c2.19-1.48 3.15-1.17 3.15-1.17.62 1.57.23 2.73.11 3.02.73.8 1.17 1.82 1.17 3.06 0 4.37-2.67 5.34-5.21 5.62.41.36.77 1.05.77 2.12 0 1.53-.01 2.76-.01 3.14 0 .3.2.66.79.55A10.53 10.53 0 0 0 23.5 12.02C23.5 5.74 18.27.5 12 .5Z"/></svg>
+            </a>
+            <a href="https://www.linkedin.com/in/istiaque-hashem/" target="_blank" rel="noopener" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C20.8 8.65 21 11 21 13.6V21h-4v-6.5c0-1.55-.03-3.55-2.17-3.55-2.18 0-2.51 1.7-2.51 3.44V21H9z"/></svg>
+            </a>
+            <a href="https://www.instagram.com/anim_hashem/" target="_blank" rel="noopener" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.4" cy="6.6" r="1"/></svg>
+            </a>
+          </div>
         </div>
       </div>
-    </footer>
-  </div>
-  <!-- end of page footer -->
+    </div>
+  </section>
 
-  <!-- core  -->
-  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.10.2/dist/umd/popper.min.js"
-    integrity="sha384-7+zCNj/IqJ95wo16oMtfsKbZ9ccEh31eOz1HGyDuCQ6wgnyJNSYdrPa03rtR1zdB"
-    crossorigin="anonymous"></script>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.min.js"
-    integrity="sha384-QJHtvGhmr9XOIpI6YVutG+2QOK9T+ZnN4kzFN1RtK3zEFEIsxhlmWl5/YESvpZ13"
-    crossorigin="anonymous"></script>
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span data-year></span> Istiaque Hashem. Built line by line.</p>
+      <div class="footer-links">
+        <a href="https://github.com/anim059" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/istiaque-hashem/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="mailto:Istiaqeanim@gmail.com">Email</a>
+      </div>
+    </div>
+  </footer>
 
-  <!-- js -->
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
-  <script type="text/javascript" src="./assets/js/app.js"></script>
-  <script type="text/javascript" src="./assets/js/jquery-3.5.1.min.js"></script>
+  <script src="./assets/js/app.js"></script>
 </body>
-
 </html>
