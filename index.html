@@ -10,6 +10,9 @@
 </head>
 <body id="top">
 
+  <!-- scroll progress indicator -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
   <!-- ============ TAB BAR NAV ============ -->
   <header class="tabbar">
     <div class="tabbar-inner">
@@ -19,6 +22,7 @@
       </a>
 
       <nav class="tabs" id="tabs">
+        <span class="tab-pill" id="tabPill" aria-hidden="true"></span>
         <a href="#home" class="tab-link active">home<span class="ext">.tsx</span><span class="dot"></span></a>
         <a href="#about" class="tab-link">about<span class="ext">.md</span><span class="dot"></span></a>
         <a href="#skills" class="tab-link">skills<span class="ext">.json</span><span class="dot"></span></a>
@@ -295,5 +299,7 @@
   </footer>
 
   <script src="./assets/js/app.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="./assets/js/hero3d.js"></script>
 </body>
 </html>
