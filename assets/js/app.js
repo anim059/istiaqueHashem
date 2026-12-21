@@ -297,6 +297,8 @@
       stack: ["Angular", "RxJS", "Tailwind CSS"], links: [{ label: "Live demo", url: "#" }]
     }
   ];
+  /* true = gallery is under construction: no projects, no spinning. Set to false to bring them back. */
+  var SOON = true;
   /* placeholder "screenshots" for the showroom wall (a real image replaces it when you set `image`) */
   function wrapText(k, text, x, y, w, lh) { var words = text.split(" "), line = ""; words.forEach(function (wd) { var tst = line ? line + " " + wd : wd; if (k.measureText(tst).width > w && line) { k.fillText(line, x, y); line = wd; y += lh } else line = tst }); k.fillText(line, x, y) }
   var projTex = PROJECTS.map(function (p, i) {
@@ -363,9 +365,17 @@
     box(2.6, 3.2, .14, "#2b2e38", 0, 0, 0, fg); box(2.2, 2.8, .06, PROJECTS[i % PROJECTS.length].color, 0, 0, .06, fg); box(1.3, 1.5, .06, "#fffaf4", 0, .2, .1, fg); ball(.35, PROJECTS[(i + 1) % PROJECTS.length].color, 0, -.6, .14, fg);
     cyl(.12, .3, .5, "#2b2e38", 0, 2.1, .5, fg, 8);
   });
-  var hallLight = new T.PointLight("#fff1d6", .9, 30); hallLight.position.set(0, 7, 1); hallG.add(hallLight);
+  // var hallLight = new T.PointLight("#fff1d6", .9, 30); hallLight.position.set(0, 7, 1); hallG.add(hallLight);
   /* the wall screen shows whichever project is at the front */
-  var hallScreenMat = new T.MeshBasicMaterial({ map: projTex[0] }), hallScreen = new T.Mesh(new T.PlaneGeometry(10.2, 5.74), hallScreenMat);
+  function soonTexture() {
+    var c = document.createElement("canvas"); c.width = 1024; c.height = 576; var k = c.getContext("2d");
+    var gr = k.createLinearGradient(0, 0, 1024, 576); gr.addColorStop(0, "#1f7a6c"); gr.addColorStop(1, "#1b1f27"); k.fillStyle = gr; k.fillRect(0, 0, 1024, 576);
+    k.textAlign = "center"; k.textBaseline = "middle";
+    k.fillStyle = "#ffc247"; k.font = "700 76px system-ui"; k.fillText("Under Construction", 512, 230, 940);
+    k.fillStyle = "#ffffff"; k.font = "500 40px system-ui"; k.fillText("This section will be available soon.", 512, 350, 940);
+    return new T.CanvasTexture(c);
+  }
+  var hallScreenMat = new T.MeshBasicMaterial({ map: SOON ? soonTexture() : projTex[0] }), hallScreen = new T.Mesh(new T.PlaneGeometry(10.2, 5.74), hallScreenMat);
   hallScreen.position.set(0, 4.9, -8.6); hallG.add(hallScreen); box(10.8, 6.3, .3, "#2b2e38", 0, 4.9, -8.76, hallG);
   /* the spinner: wakes up as you approach (faster rim lights, brighter glow, cases lift and names appear) */
   blockAt(hallG, 0, STZ, 5.4);
@@ -407,6 +417,7 @@
     var glassM = new T.MeshLambertMaterial({ color: "#dff4ff", transparent: true, opacity: .18, depthWrite: false, side: T.DoubleSide });
     var gd = new T.Mesh(new T.SphereGeometry(1.6, 16, 10, 0, TAU, 0, TWO), glassM); gd.scale.y = 2.4; gd.position.y = .92; g.add(gd);
     var plate = board(p.name, "", p.color, g, 0, 5.6, 0, 3.4); plate.visible = false;
+    g.visible = !SOON;
     hallPeds.push({ g: g, m: m, plate: plate, dome: gd, glass: glassM });
   });
   var hallMark = new T.Mesh(new T.RingGeometry(1.35, 1.55, 40), new T.MeshBasicMaterial({ color: "#ffc247", transparent: true, opacity: .8, side: T.DoubleSide, depthWrite: false }));
@@ -415,6 +426,7 @@
   hallBeam.position.set(0, 4.6, hallR); stageG.add(hallBeam);
   var hallPulse = new T.Mesh(new T.RingGeometry(.9, 1, 56), new T.MeshBasicMaterial({ color: "#ffc247", transparent: true, opacity: 0, side: T.DoubleSide, depthWrite: false }));
   hallPulse.rotation.x = -TWO; hallPulse.position.y = 1.03; hallPulse.visible = false; stageG.add(hallPulse);
+  hallMark.visible = hallBeam.visible = !SOON;
   anim.push(function (t) { hallMark.material.opacity = .55 + .3 * Math.sin(t * 2) });
   thing(stageG, { hall: true, name: "Project Spinner", verb: "Press to explore my projects", card: 5, r: 9, nm: 1.6, iy: 9.4, ry: .52, ringR: 6.5, fy: 3, fh: 7, fd: 20, hs: 1 });
 
@@ -658,14 +670,14 @@
   var PN = PROJECTS.length, PSTEP = TAU / PN, selP = 0, shownP = -1, hallOn = false, detail = false, turn = 0, turnT = 0, turnV = 0, idle = 0, flipT = 1, vo = 0, pulseT = 1, hx = 0, hy = 0, hxs = 0, hys = 0, hallDoor = 0, hallOpened = false, room = 0, wasInside = false, wallsHidden = false, hcam = new T.Vector3(), hcT = new T.Color();
   function nearestSel(tt) { var i = Math.round(-tt / PSTEP); return ((i % PN) + PN) % PN }
   function snapTo(i) { selP = i; turnT += wrap(-i * PSTEP - turnT) }
-  function stepHall(d) { snapTo((selP + d + PN) % PN); if (detail) renderProj() }
+  function stepHall(d) { if (SOON) return; snapTo((selP + d + PN) % PN); if (detail) renderProj() }
   function enterHall() {
     hallOn = true; showEl.hidden = false; document.body.classList.add("hall");
     turnV = 0; pulseT = 0; turn = hallTurn.rotation.y; turnT = turn + wrap(-selP * PSTEP - turn) + (calm ? 0 : TAU); if (calm) turn = turnT;
     return showEl;
   }
   function exitHall() { hallOn = false; closeDetail(); showEl.hidden = true; document.body.classList.remove("hall"); idle = hallTurn.rotation.y }
-  function openDetail() { if (!hallOn || detail) return; detail = true; renderProj(); projEl.classList.add("on"); showEl.hidden = true; var x = projEl.querySelector(".x"); if (x && x.focus) x.focus({ preventScroll: true }) }
+  function openDetail() { if (SOON || !hallOn || detail) return; detail = true; renderProj(); projEl.classList.add("on"); showEl.hidden = true; var x = projEl.querySelector(".x"); if (x && x.focus) x.focus({ preventScroll: true }) }
   function closeDetail() { if (!detail) return; detail = false; projEl.classList.remove("on"); if (hallOn) showEl.hidden = false; if (document.activeElement && document.activeElement.blur) document.activeElement.blur() }
   function renderProj() {
     var p = PROJECTS[selP]; projEl.style.setProperty("--c", p.color);
@@ -684,7 +696,9 @@
   [].forEach.call(showEl.querySelectorAll("[data-s]"), function (b) { b.onclick = function () { stepHall(+b.dataset.s) } });
   showEl.querySelector(".view").onclick = openDetail; showEl.querySelector(".exit").onclick = function () { closeThing() };
   projEl.querySelector(".x").onclick = closeDetail;
+  if (SOON) [].forEach.call(showEl.querySelectorAll(".sp,.sinfo,.view,.shint"), function (el) { el.style.display = "none" });   // only Exit stays
   function pickPed(e) {
+    if (SOON) return false;
     rv.set(e.clientX / W * 2 - 1, -(e.clientY / H) * 2 + 1); ray.setFromCamera(rv, cam);
     var hs = ray.intersectObjects(hallTurn.children, true);
     for (var i = 0; i < hs.length; i++) { var o = hs[i].object; while (o && o.userData.pi === undefined) o = o.parent; if (o) { snapTo(o.userData.pi); return true } }
@@ -693,8 +707,9 @@
 
   var tabs = STOPS.map(function (n, i) { var b = document.createElement("button"); b.textContent = n; b.onclick = function () { go(i) }; nav.appendChild(b); return b });
   document.querySelectorAll("[data-go]").forEach(function (b) { b.onclick = function () { go(+b.dataset.go) } });
-  var lines = ["I'm Istiaque, a frontend engineer from Dhaka.", "I build with Angular, TypeScript and clean architecture.", "I've spent 4+ years turning complex requirements into fast web apps.", "Walk on. My garden is just ahead!"], line = 0;
-  document.getElementById("more").onclick = function () { line = (line + 1) % lines.length; document.getElementById("say").textContent = lines[line] };
+  var lines = ["As a software developer with 5 years of experience, I see everything as a challenge, but nothing is impossible.", "I believe in the power of clean, robust , and user-centric design to create any architecture that not only functions flawlessly but also provides exceptional user experiences",
+    "I'm always ready to take on new challenges", "Walk on. My garden is just ahead! See Yaa"], line = 0;
+  document.getElementById("more").onclick = function () { document.getElementById("say").textContent = lines[line]; line = lines.length - 1 > line ? line + 1 : 0; };
 
   /* ---------- state ---------- */
   var yaw = 0, yawT = 0, pitch = PITCH, pitchT = PITCH, spin = 0, drag = null, cv = R.domElement;
@@ -907,12 +922,13 @@
     /* gallery: wake-up as you approach, spring platform, glass cases (everything here runs a little slower) */
     var sh = function (r) { return sm(r * .5) };
     var engaged = !!target && !!target.hall;
-    if (hallOn) {
+    if (SOON) hallTurn.rotation.y = 0;
+    else if (hallOn) {
       if (drag && reading && reading.hall && !detail) selP = nearestSel(turnT);
       if (calm) { turn = turnT; turnV = 0 } else { turnV += ((turnT - turn) * 22 - turnV * 5) * dt; turn += turnV * dt }
       hallTurn.rotation.y = turn;
     } else { if (!calm) idle += dt * (.22 + wake * 1.1 + (engaged ? .9 : 0)); hallTurn.rotation.y = idle }
-    if (selP !== shownP) {
+    if (!SOON && selP !== shownP) {
       shownP = selP; flipT = calm ? 1 : 0; pulseT = 0; sCnt.textContent = (selP + 1) + " / " + PN; sNm.textContent = PROJECTS[selP].name; sTg.textContent = PROJECTS[selP].tagline;
       if (calm) { hallScreenMat.map = projTex[selP]; hallScreenMat.needsUpdate = true }
     }
