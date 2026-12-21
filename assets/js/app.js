@@ -694,9 +694,9 @@
     [].forEach.call(pBody.querySelectorAll("[data-s]"), function (b) { b.onclick = function () { stepHall(+b.dataset.s) } });
   }
   [].forEach.call(showEl.querySelectorAll("[data-s]"), function (b) { b.onclick = function () { stepHall(+b.dataset.s) } });
-  showEl.querySelector(".view").onclick = openDetail; showEl.querySelector(".exit").onclick = function () { closeThing() };
+  showEl.querySelector(".view").onclick = openDetail; showEl.querySelector(".exit").onclick = function () { leaveHall() };
   projEl.querySelector(".x").onclick = closeDetail;
-  if (SOON) [].forEach.call(showEl.querySelectorAll(".sp,.sinfo,.view,.shint"), function (el) { el.style.display = "none" });   // only Exit stays
+  if (SOON)[].forEach.call(showEl.querySelectorAll(".sp,.sinfo,.view,.shint"), function (el) { el.style.display = "none" });   // only Exit stays
   function pickPed(e) {
     if (SOON) return false;
     rv.set(e.clientX / W * 2 - 1, -(e.clientY / H) * 2 + 1); ray.setFromCamera(rv, cam);
@@ -743,6 +743,12 @@
     (reading.hall ? showEl : reading.work ? workEl : cards[reading.card]).classList.remove("on"); clearWT(); if (reading.hall) exitHall(); reading = null; document.body.classList.remove("reading");
     if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
   }
+  /* leave the gallery: put the player back outside the front door */
+  function leaveHall() {
+    closeThing(); hw(6, 0, 0, ZD + 5); P.x = hv[6].x; P.z = hv[6].z; P.vx = P.vz = 0; P.face = hallG.rotation.y;
+    keys.ArrowDown = keys.KeyS = 0; pad.b = 0;   // a held key must not walk you straight back in
+    if (calm) { fx = P.x; fz = P.z }
+  }
   function act() { if (reading && reading.hall) { if (detail) closeDetail(); else openDetail(); return } if (reading) closeThing(); else if (target) openThing(target) }
   actEl.onclick = act;
 
@@ -752,6 +758,7 @@
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     if (reading && reading.work && (e.code === "ArrowRight" || e.code === "ArrowLeft")) { e.preventDefault(); stepWork(e.code === "ArrowRight" ? 1 : -1); return }
     if (reading && reading.hall && /^(ArrowLeft|ArrowRight|KeyA|KeyD)$/.test(e.code)) { e.preventDefault(); stepHall(/Right|KeyD/.test(e.code) ? 1 : -1); return }
+    if (/^(ArrowDown|KeyS)$/.test(e.code) && (wasInside || (e.repeat && !keys[e.code]))) { e.preventDefault(); if (!e.repeat) leaveHall(); return }
     var onBtn = e.target && (e.target.tagName === "BUTTON" || e.target.tagName === "A");
     if (/^(Arrow|Key[WASDQE]|Shift)/.test(e.code)) { keys[e.code] = 1; if (e.code.indexOf("Arrow") === 0) e.preventDefault(); noteMove() }
     else if (e.code === "KeyF" || ((e.code === "Enter" || e.code === "Space") && !onBtn)) { e.preventDefault(); if (!e.repeat) act() }
@@ -762,7 +769,7 @@
   addEventListener("blur", function () { keys = {}; pad.f = pad.b = pad.l = pad.r = 0; spin = 0 });
   document.querySelectorAll("[data-mv]").forEach(function (b) {
     var k = b.dataset.mv;
-    b.onpointerdown = function (e) { pad[k] = 1; noteMove(); try { b.setPointerCapture(e.pointerId) } catch (_) { } e.preventDefault() };
+    b.onpointerdown = function (e) { if (k === "b" && wasInside) { e.preventDefault(); leaveHall(); return } pad[k] = 1; noteMove(); try { b.setPointerCapture(e.pointerId) } catch (_) { } e.preventDefault() };
     b.onpointerup = b.onpointercancel = b.onlostpointercapture = function () { pad[k] = 0 };
     b.oncontextmenu = function () { return false };
   });
